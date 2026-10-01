@@ -1,0 +1,19 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start ": "node app.js", "dev":"nodemon prg1.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "backend": "^0.0.0",
+    "cd": "^0.3.3",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14"
+  }
+}
