@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexEd - Premier Live Online Coaching & Mentorship</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+            accent: {
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth page transition animations */
+    .page-view {
+      transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+    }
+    .page-view.hidden-page {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .page-view.active-page {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    .accordion-content.expanded {
+      max-height: 400px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/30 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-graduation-cap text-xl"></i>
+          </div>
+          <div>
+            <span class="text-2xl font-black tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">Apex<span class="text-brand-600">Ed</span></span>
+            <span class="block text-[10px] font-semibold tracking-widest uppercase text-slate-400">Live Academy</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <button onclick="navigateTo('home')" id="nav-btn-home" class="nav-item px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-brand-600 bg-brand-50">
+            <i class="fa-solid fa-house mr-1.5 text-xs opacity-70"></i> Home
+          </button>
+          <button onclick="navigateTo('courses')" id="nav-btn-courses" class="nav-item px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-brand-600 hover:bg-slate-100">
+            <i class="fa-solid fa-book-open mr-1.5 text-xs opacity-70"></i> Courses
+          </button>
+          <button onclick="navigateTo('about')" id="nav-btn-about" class="nav-item px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-brand-600 hover:bg-slate-100">
+            <i class="fa-solid fa-user-group mr-1.5 text-xs opacity-70"></i> About Us
+          </button>
+          <button onclick="navigateTo('pricing')" id="nav-btn-pricing" class="nav-item px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-brand-600 hover:bg-slate-100">
+            <i class="fa-solid fa-tags mr-1.5 text-xs opacity-70"></i> Pricing
+          </button>
+          <button onclick="navigateTo('contact')" id="nav-btn-contact" class="nav-item px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 hover:text-brand-600 hover:bg-slate-100">
+            <i class="fa-solid fa-envelope mr-1.5 text-xs opacity-70"></i> Contact
+          </button>
+        </nav>
+
+        <!-- CTA & Action Buttons -->
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="openDemoModal()" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-md shadow-brand-500/25 hover:shadow-lg hover:shadow-brand-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Book Free Demo</span>
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="flex md:hidden">
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" type="button" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="Toggle navigation menu">
+            <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white/95 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <button onclick="navigateTo('home'); toggleMobileMenu();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-semibold text-brand-600 bg-brand-50">
+        <i class="fa-solid fa-house text-brand-600 w-5"></i> Home
+      </button>
+      <button onclick="navigateTo('courses'); toggleMobileMenu();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-book-open text-slate-400 w-5"></i> Courses Catalog
+      </button>
+      <button onclick="navigateTo('about'); toggleMobileMenu();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-user-group text-slate-400 w-5"></i> About & Mentors
+      </button>
+      <button onclick="navigateTo('pricing'); toggleMobileMenu();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-tags text-slate-400 w-5"></i> Pricing & Plans
+      </button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu();" class="mobile-nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-envelope text-slate-400 w-5"></i> Contact & Support
+      </button>
+      <div class="pt-2">
+        <button onclick="openDemoModal(); toggleMobileMenu();" class="w-full flex items-center justify-center gap-2 bg-brand-600 text-white px-4 py-3 rounded-xl font-semibold shadow-md">
+          <i class="fa-regular fa-calendar-check"></i> Book Free Demo Class
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ============================================== -->
+    <!-- PAGE 1: HOME PAGE                             -->
+    <!-- ============================================== -->
+    <section id="page-home" class="page-view active-page">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 py-16 lg:py-24 border-b border-slate-200">
+        <div class="absolute -top-32 -left-20 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold tracking-wide uppercase">
+                <span class="flex h-2 w-2 rounded-full bg-brand-600 animate-ping"></span>
+                Admissions Open for 2026 Batch
+              </div>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Unlock Your Potential with <span class="bg-gradient-to-r from-brand-600 to-indigo-500 bg-clip-text text-transparent">Live 1-on-1</span> Online Coaching
+              </h1>
+              <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                Personalized curricula, verified top 1% educators, and interactive doubts sessions tailored for school success, competitive exam mastery, and career growth.
+              </p>
+
+              <!-- Call to actions -->
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                <button onclick="openDemoModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold bg-brand-600 text-white shadow-lg shadow-brand-500/30 hover:bg-brand-700 transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-bolt"></i> Claim Free 45-Min Class
+                </button>
+                <button onclick="navigateTo('courses')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold border-2 border-slate-300 text-slate-700 hover:border-brand-600 hover:text-brand-600 bg-white transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-magnifying-glass"></i> Explore Courses
+                </button>
+              </div>
+
+              <!-- Trust Metrics Badge -->
+              <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 border-t border-slate-200">
+                <div class="flex items-center gap-3">
+                  <div class="flex -space-x-2">
+                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="Student avatar">
+                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Student avatar">
+                    <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="Student avatar">
+                  </div>
+                  <div class="text-left">
+                    <div class="flex text-amber-400 text-xs">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs font-bold text-slate-700">4.9/5 Rating (14,200+ Reviews)</p>
+                  </div>
+                </div>
+                <div class="h-6 w-px bg-slate-300 hidden sm:block"></div>
+                <p class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-shield-check text-emerald-500 mr-1"></i> ISO 9001:2015 Certified Coaching</p>
+              </div>
+            </div>
+
+            <!-- Hero Image & Interactive Card Floating -->
+            <div class="lg:col-span-5 relative">
+              <div class="relative mx-auto max-w-md lg:max-w-none">
+                <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900 group">
+                  <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800&q=80" alt="Live Coaching Classroom" class="w-full h-[400px] object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                  <div class="absolute bottom-4 left-4 right-4 text-white">
+                    <span class="inline-block px-2.5 py-1 rounded bg-emerald-500 text-[11px] font-bold uppercase tracking-wider mb-1">Live Interactive Class</span>
+                    <h3 class="text-lg font-bold">Physics & Calculus with Dr. Ananya</h3>
+                    <p class="text-xs text-slate-300">Active classroom: 18 students participating</p>
+                  </div>
+                </div>
+
+                <!-- Floating Achievement Badge -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-award"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium text-slate-400 uppercase">Success Track Record</p>
+                    <p class="text-lg font-bold text-slate-900">98.4% Top Grades</p>
+                  </div>
+                </div>
+
+                <!-- Floating Live Question Badge -->
+                <div class="absolute -top-5 -right-5 bg-white p-3 rounded-2xl shadow-xl border border-slate-100 hidden sm:flex items-center gap-2.5">
+                  <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+                  <span class="text-xs font-bold text-slate-700">Real-time Doubt Clearing Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white py-12 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x-0 md:divide-x divide-slate-200">
+            <div class="p-2">
+              <div class="text-3xl sm:text-4xl font-extrabold text-brand-600">35,000+</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Students Enrolled</div>
+            </div>
+            <div class="p-2">
+              <div class="text-3xl sm:text-4xl font-extrabold text-brand-600">250+</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Certified Mentors</div>
+            </div>
+            <div class="p-2">
+              <div class="text-3xl sm:text-4xl font-extrabold text-brand-600">98.6%</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Pass Ratio</div>
+            </div>
+            <div class="p-2">
+              <div class="text-3xl sm:text-4xl font-extrabold text-brand-600">1:1</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider mt-1">Live Mentorship</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+              <span class="text-brand-600 font-bold uppercase tracking-wider text-xs">Curated Learning Paths</span>
+              <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Most Popular Coaching Batches</h2>
+            </div>
+            <button onclick="navigateTo('courses')" class="mt-4 md:mt-0 inline-flex items-center gap-2 text-brand-600 font-bold hover:text-brand-800 transition">
+              View All 40+ Courses <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Course 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="English Mastery" class="w-full h-48 object-cover">
+                <span class="absolute top-3 left-3 bg-indigo-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">English & Soft Skills</span>
+                <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                  <i class="fa-solid fa-star text-amber-400 mr-1"></i>4.9
+                </span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900 hover:text-brand-600 cursor-pointer" onclick="navigateTo('courses')">Executive English & Public Speaking</h3>
+                  <p class="text-slate-500 text-sm mt-2">Master fluency, corporate presentation etiquette, accent reduction, and debate confidence.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs text-slate-400 block">Course Fee</span>
+                    <span class="text-xl font-extrabold text-brand-600">$49<span class="text-xs text-slate-400 font-normal">/mo</span></span>
+                  </div>
+                  <button onclick="enrollModal('Executive English & Public Speaking')" class="bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white px-4 py-2 rounded-xl text-sm font-bold transition">
+                    Enroll Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Competitive Math" class="w-full h-48 object-cover">
+                <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Competitive Exams</span>
+                <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                  <i class="fa-solid fa-star text-amber-400 mr-1"></i>5.0
+                </span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900 hover:text-brand-600 cursor-pointer" onclick="navigateTo('courses')">SAT, GRE & Olympiad Mathematics</h3>
+                  <p class="text-slate-500 text-sm mt-2">Comprehensive quantitative problem solving, shortcut techniques, and 50+ proctored mock tests.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs text-slate-400 block">Course Fee</span>
+                    <span class="text-xl font-extrabold text-brand-600">$69<span class="text-xs text-slate-400 font-normal">/mo</span></span>
+                  </div>
+                  <button onclick="enrollModal('SAT, GRE & Olympiad Mathematics')" class="bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white px-4 py-2 rounded-xl text-sm font-bold transition">
+                    Enroll Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="Full Stack Dev" class="w-full h-48 object-cover">
+                <span class="absolute top-3 left-3 bg-blue-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Coding & Tech</span>
+                <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                  <i class="fa-solid fa-star text-amber-400 mr-1"></i>4.8
+                </span>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900 hover:text-brand-600 cursor-pointer" onclick="navigateTo('courses')">Full-Stack Web & Python Bootcamp</h3>
+                  <p class="text-slate-500 text-sm mt-2">Project-based hands-on software development coaching with GitHub reviews and 1-on-1 career assistance.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs text-slate-400 block">Course Fee</span>
+                    <span class="text-xl font-extrabold text-brand-600">$79<span class="text-xs text-slate-400 font-normal">/mo</span></span>
+                  </div>
+                  <button onclick="enrollModal('Full-Stack Web & Python Bootcamp')" class="bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white px-4 py-2 rounded-xl text-sm font-bold transition">
+                    Enroll Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-brand-600 font-bold uppercase tracking-wider text-xs">The ApexEd Edge</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Engineered For Measurable Student Outcomes</h2>
+            <p class="text-slate-600 mt-3 text-base">We combine pedagogical expertise with adaptive technology so no question remains unanswered.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:-translate-y-1 transition-all">
+              <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Top 1% Tutors</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">Our rigorous 5-step screening ensures mentors are subject specialists with tested mentoring skills.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:-translate-y-1 transition-all">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-comments"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">24/7 Doubt Assistance</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">Stuck on a problem at midnight? Submit queries anytime via chat and receive detailed video breakdowns.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:-translate-y-1 transition-all">
+              <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Bi-Weekly Analytics</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">Detailed parent-student scorecards tracking speed, conceptual accuracy, and syllabus completion.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-200 hover:-translate-y-1 transition-all">
+              <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-repeat"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Recorded Archives</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">Every live session is automatically recorded in HD with timestamped bookmarks for revision.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-brand-600 font-bold uppercase tracking-wider text-xs">Testimonials</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-2">What Our Learners & Parents Say</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="flex text-amber-400 mb-3 text-sm">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-slate-600 text-sm italic leading-relaxed">
+                  "ApexEd transformed my confidence in calculus. The mentor breaks down tough differential concepts into easy intuitive visual sketches. Scored a 99th percentile!"
+                </p>
+              </div>
+              <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-100">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Sarah J." class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Sarah Jenkins</h4>
+                  <p class="text-xs text-slate-400">SAT Aspirant &bull; Harvard Admit</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="flex text-amber-400 mb-3 text-sm">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-slate-600 text-sm italic leading-relaxed">
+                  "As a working professional, the weekend Public Speaking & English course helped me secure a promotion. The 1-on-1 feedback on corporate pitches is invaluable."
+                </p>
+              </div>
+              <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-100">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Marcus Chen</h4>
+                  <p class="text-xs text-slate-400">Product Manager, Fintech</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="flex text-amber-400 mb-3 text-sm">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-slate-600 text-sm italic leading-relaxed">
+                  "The periodic parent-teacher meetings and diagnostic reporting kept us completely informed of our son's STEM preparation. Great coaching culture."
+                </p>
+              </div>
+              <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-100">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Elena Rostova" class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Elena Rostova</h4>
+                  <p class="text-xs text-slate-400">Parent of Grade 10 Student</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 bg-gradient-to-r from-brand-700 via-indigo-700 to-brand-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Ready to Accelerate Your Academic Journey?</h2>
+          <p class="text-indigo-100 mt-4 max-w-2xl mx-auto text-base">Book a zero-commitment trial class today and consult with a senior learning coach.</p>
+          <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <button onclick="openDemoModal()" class="px-8 py-3.5 rounded-xl font-bold bg-white text-brand-700 hover:bg-slate-100 shadow-xl transition">
+              Get Started for Free
+            </button>
+            <button onclick="navigateTo('pricing')" class="px-8 py-3.5 rounded-xl font-bold border border-white/40 text-white hover:bg-white/10 transition">
+              Check Pricing Plans
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- PAGE 2: COURSES CATALOG                       -->
+    <!-- ============================================== -->
+    <section id="page-courses" class="page-view hidden-page">
+      <div class="bg-gradient-to-b from-indigo-50/60 to-white py-12 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-brand-600 font-bold uppercase tracking-wider text-xs">Structured Syllabus</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 mt-2">Comprehensive Course Catalog</h1>
+          <p class="text-slate-600 max-w-2xl mx-auto mt-3">Filter by category to discover beginner to advanced programs curated by veteran educators.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+          <button onclick="filterCourses('all')" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow-sm transition" data-category="all">
+            All Courses (6)
+          </button>
+          <button onclick="filterCourses('english')" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition" data-category="english">
+            English & Communication
+          </button>
+          <button onclick="filterCourses('stem')" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition" data-category="stem">
+            Math & Competitive Exams
+          </button>
+          <button onclick="filterCourses('tech')" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition" data-category="tech">
+            Science & Tech
+          </button>
+          <button onclick="filterCourses('skills')" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition" data-category="skills">
+            Skill Development
+          </button>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="coursesGrid">
+          <!-- Course Card 1 -->
+          <div class="course-card bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="english">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=600&q=80" alt="IELTS Coaching" class="w-full h-48 object-cover">
+              <span class="absolute top-3 left-3 bg-indigo-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">English & Communication</span>
+              <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                <i class="fa-solid fa-clock mr-1 text-brand-600"></i>8 Weeks
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                  <span><i class="fa-solid fa-users mr-1"></i> Max 6 / Batch</span>
+                  <span class="text-amber-500 font-bold"><i class="fa-solid fa-star mr-1"></i>4.9 (420)</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">IELTS & TOEFL Band 8+ Masterclass</h3>
+                <p class="text-slate-500 text-sm mt-2">Comprehensive practice in Reading, Writing, Speaking, and Listening with individualized essay evaluations.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Speaking Mock</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Grammar Review</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Band 8+ Tips</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Total Tuition</span>
+                  <span class="text-2xl font-black text-brand-600">$180</span>
+                </div>
+                <button onclick="enrollModal('IELTS & TOEFL Band 8+ Masterclass')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Card 2 -->
+          <div class="course-card bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="stem">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Calculus & Physics" class="w-full h-48 object-cover">
+              <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Math & Exams</span>
+              <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                <i class="fa-solid fa-clock mr-1 text-brand-600"></i>12 Weeks
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                  <span><i class="fa-solid fa-users mr-1"></i> 1-on-1 Available</span>
+                  <span class="text-amber-500 font-bold"><i class="fa-solid fa-star mr-1"></i>5.0 (610)</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">AP & IB Higher-Level Mathematics</h3>
+                <p class="text-slate-500 text-sm mt-2">Differential equations, matrices, vectors, and statistics. Includes step-by-step past year paper solutions.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Calculus</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Past Papers</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Concept Sheets</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Total Tuition</span>
+                  <span class="text-2xl font-black text-brand-600">$240</span>
+                </div>
+                <button onclick="enrollModal('AP & IB Higher-Level Mathematics')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Card 3 -->
+          <div class="course-card bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="tech">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Python & AI" class="w-full h-48 object-cover">
+              <span class="absolute top-3 left-3 bg-blue-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Science & Tech</span>
+              <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                <i class="fa-solid fa-clock mr-1 text-brand-600"></i>10 Weeks
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                  <span><i class="fa-solid fa-users mr-1"></i> Interactive Labs</span>
+                  <span class="text-amber-500 font-bold"><i class="fa-solid fa-star mr-1"></i>4.9 (310)</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">Python Coding & Data Science For Teens</h3>
+                <p class="text-slate-500 text-sm mt-2">Build real applications, learn algorithm fundamentals, game logic, and an intro to modern Machine Learning.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Python 3</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Pandas</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Mini Projects</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Total Tuition</span>
+                  <span class="text-2xl font-black text-brand-600">$199</span>
+                </div>
+                <button onclick="enrollModal('Python Coding & Data Science For Teens')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Card 4 -->
+          <div class="course-card bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="skills">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80" alt="Leadership" class="w-full h-48 object-cover">
+              <span class="absolute top-3 left-3 bg-purple-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Skill Development</span>
+              <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                <i class="fa-solid fa-clock mr-1 text-brand-600"></i>6 Weeks
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                  <span><i class="fa-solid fa-users mr-1"></i> Live Workshops</span>
+                  <span class="text-amber-500 font-bold"><i class="fa-solid fa-star mr-1"></i>4.8 (185)</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">Leadership, Critical Thinking & Debate</h3>
+                <p class="text-slate-500 text-sm mt-2">Sharpen persuasive communication, speech writing, structured debate techniques, and executive presence.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">MUN Prep</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Public Speaking</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Logic</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Total Tuition</span>
+                  <span class="text-2xl font-black text-brand-600">$140</span>
+                </div>
+                <button onclick="enrollModal('Leadership, Critical Thinking & Debate')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Card 5 -->
+          <div class="course-card bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="stem">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Chemistry & Biology" class="w-full h-48 object-cover">
+              <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Math & Exams</span>
+              <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                <i class="fa-solid fa-clock mr-1 text-brand-600"></i>14 Weeks
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                  <span><i class="fa-solid fa-users mr-1"></i> Medical / Engineering Track</span>
+                  <span class="text-amber-500 font-bold"><i class="fa-solid fa-star mr-1"></i>4.9 (540)</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">Advanced Physics & Organic Chemistry</h3>
+                <p class="text-slate-500 text-sm mt-2">Deep dive into organic mechanisms, electromagnetism, optics, and thermodynamics with dedicated problem sets.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Mechanics</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Reaction Pathways</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Mock Series</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Total Tuition</span>
+                  <span class="text-2xl font-black text-brand-600">$260</span>
+                </div>
+                <button onclick="enrollModal('Advanced Physics & Organic Chemistry')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Card 6 -->
+          <div class="course-card bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col" data-category="tech">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Data Analytics" class="w-full h-48 object-cover">
+              <span class="absolute top-3 left-3 bg-blue-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Science & Tech</span>
+              <span class="absolute bottom-3 right-3 bg-white/90 text-slate-800 text-xs font-bold px-2 py-0.5 rounded backdrop-blur">
+                <i class="fa-solid fa-clock mr-1 text-brand-600"></i>8 Weeks
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                  <span><i class="fa-solid fa-users mr-1"></i> Industry Certified</span>
+                  <span class="text-amber-500 font-bold"><i class="fa-solid fa-star mr-1"></i>4.9 (290)</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">Applied SQL & Business Intelligence</h3>
+                <p class="text-slate-500 text-sm mt-2">Learn complex queries, data cleaning, relational schema design, and interactive Tableau dashboard creation.</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">PostgreSQL</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Tableau</span>
+                  <span class="bg-slate-100 text-slate-600 text-[11px] px-2 py-0.5 rounded">Case Studies</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Total Tuition</span>
+                  <span class="text-2xl font-black text-brand-600">$175</span>
+                </div>
+                <button onclick="enrollModal('Applied SQL & Business Intelligence')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- PAGE 3: ABOUT US                              -->
+    <!-- ============================================== -->
+    <section id="page-about" class="page-view hidden-page">
+      <div class="bg-gradient-to-b from-indigo-50/60 to-white py-12 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-brand-600 font-bold uppercase tracking-wider text-xs">Our Mission & Team</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 mt-2">Empowering Learners Globally</h1>
+          <p class="text-slate-600 max-w-2xl mx-auto mt-3">We are on a mission to democratize elite-grade personal mentoring for motivated learners across every timezone.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+          <div>
+            <span class="text-brand-600 font-bold uppercase text-xs">Our Story</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Started by Educators, Built for High-Impact Learning</h2>
+            <p class="text-slate-600 mt-4 leading-relaxed">
+              Founded in 2020 by a collective of Oxford and Stanford alumni, ApexEd set out to address the biggest failure of generic MOOCs: passive video consumption without accountability or live diagnostic intervention.
+            </p>
+            <p class="text-slate-600 mt-3 leading-relaxed">
+              By pairing small-group cohorts with dedicated 1-on-1 mentor guidance, real-time code and math whiteboarding, and continuous performance review, we turn academic friction into confidence.
+            </p>
+            <div class="grid grid-cols-2 gap-6 mt-8">
+              <div class="border-l-4 border-brand-600 pl-4">
+                <span class="text-2xl font-black text-slate-900">45+</span>
+                <p class="text-xs text-slate-500 font-semibold uppercase mt-0.5">Countries Represented</p>
+              </div>
+              <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-2xl font-black text-slate-900">120k+</span>
+                <p class="text-xs text-slate-500 font-semibold uppercase mt-0.5">Live Hours Delivered</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="Team Discussion" class="rounded-3xl shadow-xl w-full h-[380px] object-cover">
+            <div class="absolute -bottom-6 -right-6 bg-brand-600 text-white p-5 rounded-2xl shadow-xl hidden sm:block max-w-xs">
+              <p class="text-xs font-medium uppercase tracking-wider text-indigo-200">Accredited Quality</p>
+              <p class="text-sm font-bold mt-1">Recognized by Global EdTech Forum as 2025 Best Mentorship Platform.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-brand-600 font-bold uppercase tracking-wider text-xs">Faculty & Mentors</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Learn from Proven Masters</h2>
+            <p class="text-slate-600 text-sm mt-2">Our instructors are authors, researchers, and distinguished academic coaches.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Mentor 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition p-5 text-center flex flex-col justify-between">
+              <div>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Dr. Evelyn Vance" class="w-24 h-24 rounded-full mx-auto object-cover border-4 border-brand-50 shadow-md">
+                <h3 class="text-lg font-bold text-slate-900 mt-4">Dr. Evelyn Vance</h3>
+                <p class="text-xs font-semibold text-brand-600 uppercase">Head of Mathematics</p>
+                <p class="text-xs text-slate-500 mt-2">Ph.D. Cambridge. 12+ years preparing students for IMO and Ivy League admissions.</p>
+              </div>
+              <div class="flex justify-center gap-3 mt-4 pt-3 border-t border-slate-100 text-slate-400">
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+
+            <!-- Mentor 2 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition p-5 text-center flex flex-col justify-between">
+              <div>
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Prof. David Kim" class="w-24 h-24 rounded-full mx-auto object-cover border-4 border-brand-50 shadow-md">
+                <h3 class="text-lg font-bold text-slate-900 mt-4">Prof. David Kim</h3>
+                <p class="text-xs font-semibold text-brand-600 uppercase">Lead English & Rhetoric</p>
+                <p class="text-xs text-slate-500 mt-2">Ex-TEDx Speaker Coach and Certified IELTS Senior Examiner with 9,000+ mentored alumni.</p>
+              </div>
+              <div class="flex justify-center gap-3 mt-4 pt-3 border-t border-slate-100 text-slate-400">
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+
+            <!-- Mentor 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition p-5 text-center flex flex-col justify-between">
+              <div>
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Dr. Priya Nair" class="w-24 h-24 rounded-full mx-auto object-cover border-4 border-brand-50 shadow-md">
+                <h3 class="text-lg font-bold text-slate-900 mt-4">Dr. Priya Nair</h3>
+                <p class="text-xs font-semibold text-brand-600 uppercase">Director of Physical Sciences</p>
+                <p class="text-xs text-slate-500 mt-2">Former CERN visiting fellow specializing in intuitive quantum dynamics and MCAT/NEET syllabus.</p>
+              </div>
+              <div class="flex justify-center gap-3 mt-4 pt-3 border-t border-slate-100 text-slate-400">
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+
+            <!-- Mentor 4 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition p-5 text-center flex flex-col justify-between">
+              <div>
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Alex Thorne" class="w-24 h-24 rounded-full mx-auto object-cover border-4 border-brand-50 shadow-md">
+                <h3 class="text-lg font-bold text-slate-900 mt-4">Alex Thorne</h3>
+                <p class="text-xs font-semibold text-brand-600 uppercase">Principal Software Mentor</p>
+                <p class="text-xs text-slate-500 mt-2">Senior Staff Architect with 14 years industry experience guiding beginners into FAANG roles.</p>
+              </div>
+              <div class="flex justify-center gap-3 mt-4 pt-3 border-t border-slate-100 text-slate-400">
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="hover:text-brand-600 transition"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- PAGE 4: PRICING & PLANS                       -->
+    <!-- ============================================== -->
+    <section id="page-pricing" class="page-view hidden-page">
+      <div class="bg-gradient-to-b from-indigo-50/60 to-white py-12 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-brand-600 font-bold uppercase tracking-wider text-xs">Flexible Memberships</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 mt-2">Transparent, Scalable Pricing</h1>
+          <p class="text-slate-600 max-w-2xl mx-auto mt-3">Invest in your or your child's future with flexible monthly billing. Cancel or switch anytime without penalties.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          
+          <!-- Plan 1: Standard Starter -->
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-full uppercase">Standard Batch</span>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-900">Group Learning</h3>
+              <p class="text-slate-500 text-sm mt-2">Ideal for steady revision and structured peer classroom collaboration.</p>
+              
+              <div class="mt-6">
+                <span class="text-4xl font-black text-slate-900">$39</span>
+                <span class="text-slate-500 text-sm">/ per month</span>
+              </div>
+
+              <ul class="mt-8 space-y-3.5 text-sm text-slate-600">
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>8 Live Interactive Classes / Month</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Cohort Size: Max 12 Students</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Full Access to HD Session Recordings</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Digital Notes & Weekly Homework Tests</span>
+                </li>
+                <li class="flex items-center gap-3 text-slate-400">
+                  <i class="fa-solid fa-circle-xmark text-slate-300 text-base"></i>
+                  <span>1-on-1 Dedicated Mentor Call</span>
+                </li>
+              </ul>
+            </div>
+
+            <button onclick="enrollModal('Group Learning Plan ($39/mo)')" class="mt-8 w-full py-3.5 rounded-xl border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-bold transition text-center">
+              Select Group Plan
+            </button>
+          </div>
+
+          <!-- Plan 2: Pro Mentorship (Popular) -->
+          <div class="bg-white rounded-3xl p-8 border-2 border-brand-600 shadow-2xl relative flex flex-col justify-between transform lg:-translate-y-2">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-600 to-indigo-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
+              Most Popular Choice
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-4 mt-2">
+                <span class="px-3 py-1 bg-brand-100 text-brand-700 text-xs font-bold rounded-full uppercase">Intensive Pro</span>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-900">Accelerated Pro</h3>
+              <p class="text-slate-500 text-sm mt-2">The sweet spot between high-touch mentor attention and mock test mastery.</p>
+              
+              <div class="mt-6">
+                <span class="text-4xl font-black text-slate-900">$89</span>
+                <span class="text-slate-500 text-sm">/ per month</span>
+              </div>
+
+              <ul class="mt-8 space-y-3.5 text-sm text-slate-700 font-medium">
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>16 Live Classes / Month (Semi-Private)</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Small Pods (Max 4 Students)</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>2 Dedicated 1-on-1 Doubt Sessions / Month</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Unlimited 24/7 Chat Doubt Clearance</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Personalized Performance Dashboard</span>
+                </li>
+              </ul>
+            </div>
+
+            <button onclick="enrollModal('Accelerated Pro Plan ($89/mo)')" class="mt-8 w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 text-white font-bold shadow-lg shadow-brand-500/30 hover:opacity-95 transition text-center">
+              Start 7-Day Free Trial
+            </button>
+          </div>
+
+          <!-- Plan 3: Elite 1-on-1 -->
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full uppercase">Private 1-on-1</span>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-900">Executive Private</h3>
+              <p class="text-slate-500 text-sm mt-2">100% personalized schedule and custom curriculum crafted for your exact targets.</p>
+              
+              <div class="mt-6">
+                <span class="text-4xl font-black text-slate-900">$179</span>
+                <span class="text-slate-500 text-sm">/ per month</span>
+              </div>
+
+              <ul class="mt-8 space-y-3.5 text-sm text-slate-600">
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Unlimited 1-on-1 Direct Mentor Time</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Bespoke Custom Syllabus & Pacing</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Exam Application & Essay Reviews</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>Direct WhatsApp Line to Primary Mentor</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                  <span>100% Score Improvement Guarantee</span>
+                </li>
+              </ul>
+            </div>
+
+            <button onclick="enrollModal('Executive Private Plan ($179/mo)')" class="mt-8 w-full py-3.5 rounded-xl border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-bold transition text-center">
+              Request Private Onboarding
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-20 max-w-3xl mx-auto">
+          <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+            <p class="text-slate-500 text-sm mt-1">Got questions? We've got answers.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-bold text-slate-800 flex justify-between items-center focus:outline-none">
+                <span>Can I reschedule a live session if I miss it?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform"></i>
+              </button>
+              <div class="accordion-content px-6 text-slate-600 text-sm pb-4">
+                Yes! All sessions are recorded and archived in your personal dashboard within 2 hours. In addition, 1-on-1 subscribers can reschedule with a mentor up to 6 hours before class without forfeiture.
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-bold text-slate-800 flex justify-between items-center focus:outline-none">
+                <span>What equipment or software do I need to attend?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform"></i>
+              </button>
+              <div class="accordion-content px-6 text-slate-600 text-sm pb-4">
+                Just a standard computer, laptop, or tablet with a working microphone and a stable internet connection (at least 5 Mbps). Our virtual classroom runs directly in Chrome, Firefox, Safari, or Edge without hefty downloads.
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-bold text-slate-800 flex justify-between items-center focus:outline-none">
+                <span>Is there a money-back refund guarantee?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 text-sm transition-transform"></i>
+              </button>
+              <div class="accordion-content px-6 text-slate-600 text-sm pb-4">
+                Absolutely. We offer a full 14-day hassle-free refund policy if you aren't completely delighted with your mentors or course experience.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- PAGE 5: CONTACT & SUPPORT                     -->
+    <!-- ============================================== -->
+    <section id="page-contact" class="page-view hidden-page">
+      <div class="bg-gradient-to-b from-indigo-50/60 to-white py-12 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-brand-600 font-bold uppercase tracking-wider text-xs">Reach Out</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 mt-2">Get in Touch With an Advisor</h1>
+          <p class="text-slate-600 max-w-2xl mx-auto mt-3">Have questions about courses, schedules, or bespoke enterprise coaching? Our counseling team is here to assist.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Left: Contact Details & Info -->
+          <div class="lg:col-span-5 space-y-8">
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900">We'd Love to Hear From You</h2>
+              <p class="text-slate-600 text-sm mt-2">Fill out our form and a student counselor will get back to you within 4 business hours.</p>
+            </div>
+
+            <div class="space-y-5">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">Academic Headquarters</h4>
+                  <p class="text-slate-500 text-xs mt-1">452 Innovation Blvd, Suite 700<br>San Francisco, CA 94107, USA</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">Direct Email</h4>
+                  <p class="text-slate-500 text-xs mt-1">General: support@apexedlearning.com</p>
+                  <p class="text-slate-500 text-xs">Admissions: enrollments@apexedlearning.com</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">Call Center & WhatsApp</h4>
+                  <p class="text-slate-500 text-xs mt-1">US Toll-Free: +1 (800) 456-APEX</p>
+                  <p class="text-slate-500 text-xs">International: +1 (415) 789-2041</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Connect Quick Box -->
+            <div class="p-6 rounded-2xl bg-slate-900 text-white">
+              <h4 class="font-bold text-sm">Follow Live Study Sessions</h4>
+              <p class="text-slate-400 text-xs mt-1">Join our Discord community and YouTube live coding/math streams.</p>
+              <div class="flex gap-3 mt-4">
+                <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-brand-600 transition"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-brand-600 transition"><i class="fa-brands fa-discord"></i></a>
+                <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-brand-600 transition"><i class="fa-brands fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-lg">
+              <h3 class="text-2xl font-bold text-slate-900 mb-6">Send an Inquiry</h3>
+              <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="c_first_name">First Name *</label>
+                    <input type="text" id="c_first_name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" placeholder="Jane">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="c_last_name">Last Name *</label>
+                    <input type="text" id="c_last_name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" placeholder="Doe">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="c_email">Email Address *</label>
+                    <input type="email" id="c_email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" placeholder="jane@example.com">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="c_phone">Phone / WhatsApp *</label>
+                    <input type="tel" id="c_phone" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" placeholder="+1 (555) 000-0000">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="c_subject">Target Subject or Program</label>
+                  <select id="c_subject" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white">
+                    <option value="English & Communication">English & Communication / IELTS</option>
+                    <option value="Mathematics & SAT">Mathematics & SAT / Olympiad</option>
+                    <option value="Coding & Tech">Coding & Web Development</option>
+                    <option value="Science Prep">Advanced Physics & Chemistry</option>
+                    <option value="Other Counseling">General Academic Consultation</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="c_message">Your Message or Learning Needs *</label>
+                  <textarea id="c_message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" placeholder="Tell us about the student's current grade, target goals, and convenient times..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-lg shadow-brand-500/25 transition">
+                  <i class="fa-solid fa-paper-plane mr-2"></i> Submit Inquiry
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-950 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+        
+        <!-- Brand Summary -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-black text-xl">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="text-2xl font-black tracking-tight text-white">Apex<span class="text-brand-500">Ed</span></span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+            ApexEd is a premier online live coaching ecosystem connecting students to verified top-tier educators with personal mentorship, flexible schedules, and guaranteed outcomes.
+          </p>
+          
+          <!-- Social Media Icons (Requirement) -->
+          <div class="pt-2">
+            <span class="text-xs uppercase font-bold text-slate-500 tracking-wider block mb-3">Connect With Our Community</span>
+            <div class="flex items-center space-x-3">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition duration-200">
+                <i class="fa-brands fa-facebook-f text-sm"></i>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-black hover:border-slate-700 transition duration-200">
+                <i class="fa-brands fa-x-twitter text-sm"></i>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-pink-600 hover:border-pink-600 transition duration-200">
+                <i class="fa-brands fa-instagram text-sm"></i>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-sky-600 hover:border-sky-600 transition duration-200">
+                <i class="fa-brands fa-linkedin-in text-sm"></i>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-red-600 hover:border-red-600 transition duration-200">
+                <i class="fa-brands fa-youtube text-sm"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigateTo('home')" class="text-slate-400 hover:text-white transition">Home Overview</button></li>
+            <li><button onclick="navigateTo('courses')" class="text-slate-400 hover:text-white transition">Explore Courses</button></li>
+            <li><button onclick="navigateTo('about')" class="text-slate-400 hover:text-white transition">About & Mentors</button></li>
+            <li><button onclick="navigateTo('pricing')" class="text-slate-400 hover:text-white transition">Tuition & Plans</button></li>
+            <li><button onclick="navigateTo('contact')" class="text-slate-400 hover:text-white transition">Contact Support</button></li>
+          </ul>
+        </div>
+
+        <!-- Courses Quick Links -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Top Programs</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigateTo('courses'); filterCourses('english')" class="text-slate-400 hover:text-white transition">Spoken English & IELTS</button></li>
+            <li><button onclick="navigateTo('courses'); filterCourses('stem')" class="text-slate-400 hover:text-white transition">SAT & Olympiad Math</button></li>
+            <li><button onclick="navigateTo('courses'); filterCourses('tech')" class="text-slate-400 hover:text-white transition">Python & Web Dev</button></li>
+            <li><button onclick="navigateTo('courses'); filterCourses('stem')" class="text-slate-400 hover:text-white transition">Physics & Chemistry</button></li>
+            <li><button onclick="navigateTo('courses'); filterCourses('skills')" class="text-slate-400 hover:text-white transition">Debate & Public Speaking</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Free Study Guides</h4>
+          <p class="text-xs text-slate-400 mb-3">Subscribe to get weekly formula cheat sheets & mock papers.</p>
+          <form onsubmit="handleNewsletter(event)" class="space-y-2">
+            <input type="email" required placeholder="Enter student email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+              Subscribe Free
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Copyright & Legal -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 ApexEd Online Coaching Inc. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#privacy" onclick="showToast('Privacy Policy details loaded.'); return false;" class="hover:text-slate-400 transition">Privacy Policy</a>
+          <a href="#terms" onclick="showToast('Terms of Service loaded.'); return false;" class="hover:text-slate-400 transition">Terms of Service</a>
+          <a href="#cookies" onclick="showToast('Cookie preferences updated.'); return false;" class="hover:text-slate-400 transition">Security & Trust</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Demo Booking Modal -->
+  <div id="demoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+      <button onclick="closeDemoModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 transition" aria-label="Close modal">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto text-xl mb-3">
+          <i class="fa-regular fa-calendar-check"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-slate-900">Book Free 45-Min Class</h3>
+        <p class="text-xs text-slate-500 mt-1">Experience our interactive whiteboard with zero financial commitment.</p>
+      </div>
+
+      <form id="demoForm" onsubmit="handleDemoSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="d_name">Student Name *</label>
+          <input type="text" id="d_name" required placeholder="Alex Johnson" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="d_phone">WhatsApp / Phone *</label>
+          <input type="tel" id="d_phone" required placeholder="+1 (555) 234-5678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="d_subject">Preferred Subject *</label>
+          <select id="d_subject" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+            <option>Executive English & Communication</option>
+            <option>SAT & Competitive Math</option>
+            <option>Physics & Advanced Chemistry</option>
+            <option>Python & Data Coding Bootcamp</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="d_time">Preferred Time Slot *</label>
+          <select id="d_time" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+            <option>Weekday Evenings (5:00 PM - 7:00 PM)</option>
+            <option>Weekend Mornings (10:00 AM - 12:00 PM)</option>
+            <option>Flexible / Mentor Schedule</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-md transition text-sm mt-2">
+          Confirm Free Demo Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Course Enrollment Quick Modal -->
+  <div id="enrollModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeEnrollModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 transition" aria-label="Close modal">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-xl mb-3">
+          <i class="fa-solid fa-ticket"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-slate-900">Enrollment Application</h3>
+        <p class="text-xs text-slate-500 mt-1" id="enrollCourseTitle">Selected Course</p>
+      </div>
+
+      <form id="enrollForm" onsubmit="handleEnrollSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="e_name">Full Name *</label>
+          <input type="text" id="e_name" required placeholder="Sarah Connor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="e_email">Email Address *</label>
+          <input type="email" id="e_email" required placeholder="sarah@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="e_batch">Preferred Batch Schedule</label>
+          <select id="e_batch" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+            <option>Upcoming Monday Batch (Starts in 3 days)</option>
+            <option>Weekend Intensive Pod</option>
+            <option>1-on-1 Self-Paced Schedule</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md transition text-sm mt-2">
+          Proceed to Secure Onboarding
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-800">
+      <div id="toastIcon" class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <p id="toastMessage" class="text-sm font-semibold">Action completed successfully.</p>
+    </div>
+  </div>
+
+  <script>
+    // State management for 5 pages: 'home', 'courses', 'about', 'pricing', 'contact'
+    const pages = ['home', 'courses', 'about', 'pricing', 'contact'];
+
+    function navigateTo(targetPage) {
+      if (!pages.includes(targetPage)) return;
+
+      // Update visible section with fade transition
+      pages.forEach(p => {
+        const pageElem = document.getElementById(`page-${p}`);
+        if (p === targetPage) {
+          pageElem.classList.remove('hidden-page');
+          pageElem.classList.add('active-page');
+        } else {
+          pageElem.classList.add('hidden-page');
+          pageElem.classList.remove('active-page');
+        }
+
+        // Update Desktop Nav UI
+        const navBtn = document.getElementById(`nav-btn-${p}`);
+        if (navBtn) {
+          if (p === targetPage) {
+            navBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            navBtn.classList.add('text-brand-600', 'bg-brand-50');
+          } else {
+            navBtn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            navBtn.classList.remove('text-brand-600', 'bg-brand-50');
+          }
+        }
+      });
+
+      // Update URL hash without reload
+      window.history.pushState(null, '', `#${targetPage}`);
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle Mobile Navigation Drawer
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      const isHidden = menu.classList.contains('hidden');
+
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        menu.classList.add('hidden');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    // Courses Category Filter Functionality
+    function filterCourses(category) {
+      const buttons = document.querySelectorAll('.course-filter-btn');
+      const cards = document.querySelectorAll('.course-card');
+
+      buttons.forEach(btn => {
+        if (btn.dataset.category === category) {
+          btn.classList.add('bg-brand-600', 'text-white');
+          btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        } else {
+          btn.classList.remove('bg-brand-600', 'text-white');
+          btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // FAQ Accordion Handler
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.fa-chevron-down');
+      
+      const isOpen = content.classList.contains('expanded');
+      // Close all other accordions
+      document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('expanded'));
+      document.querySelectorAll('.fa-chevron-down').forEach(i => i.style.transform = 'rotate(0deg)');
+
+      if (!isOpen) {
+        content.classList.add('expanded');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // Toast notification helper
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.textContent = message;
+      if (isSuccess) {
+        toastIcon.className = 'w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs';
+        toastIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      } else {
+        toastIcon.className = 'w-6 h-6 rounded-full bg-rose-500 flex items-center justify-center text-white text-xs';
+        toastIcon.innerHTML = '<i class="fa-solid fa-exclamation"></i>';
+      }
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    // Demo Modal handlers
+    function openDemoModal() {
+      document.getElementById('demoModal').classList.remove('hidden');
+    }
+    function closeDemoModal() {
+      document.getElementById('demoModal').classList.add('hidden');
+    }
+    function handleDemoSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('d_name').value;
+      closeDemoModal();
+      document.getElementById('demoForm').reset();
+      showToast(`Thank you ${name}! Your free demo has been booked.`);
+    }
+
+    // Enrollment Modal handlers
+    function enrollModal(courseTitle) {
+      document.getElementById('enrollCourseTitle').textContent = `Target: ${courseTitle}`;
+      document.getElementById('enrollModal').classList.remove('hidden');
+    }
+    function closeEnrollModal() {
+      document.getElementById('enrollModal').classList.add('hidden');
+    }
+    function handleEnrollSubmit(e) {
+      e.preventDefault();
+      closeEnrollModal();
+      document.getElementById('enrollForm').reset();
+      showToast("Application submitted! Our advisor will contact you today.");
+    }
+
+    // Contact Form Handler
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('c_first_name').value;
+      document.getElementById('contactForm').reset();
+      showToast(`Inquiry sent! Thanks ${firstName}, we will reply shortly.`);
+    }
+
+    // Newsletter Handler
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Subscribed! Your free syllabus guides are on the way.");
+    }
+
+    // Initialize page based on hash or default to home
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (pages.includes(hash)) {
+        navigateTo(hash);
+      } else {
+        navigateTo('home');
+      }
+    });
+
+    // Handle browser back/forward buttons
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (pages.includes(hash)) {
+        navigateTo(hash);
+      } else {
+        navigateTo('home');
+      }
+    });
+  </script>
+</body>
+</html>
