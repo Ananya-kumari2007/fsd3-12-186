@@ -8,4 +8,4 @@ const product = () => {
   )
 }
 
-export default product
+export default Login;
